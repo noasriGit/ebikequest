@@ -9,7 +9,7 @@ export const washingtonDcTrails: Trail[] = [
     title: "C&O Canal Towpath (DC Section)",
     description: "Georgetown's C&O Canal towpath: crushed-stone Potomac riding under NPS rules—pedal-assist e-bikes to 15 mph with links to Capital Crescent and Rock Creek.",
     ...EDITORIAL_DEFAULTS,
-    updatedAt: "2026-06-18",
+    updatedAt: "2026-12-29",
     jurisdiction: "washington-dc",
     location: {
       name: "Georgetown, Washington DC",

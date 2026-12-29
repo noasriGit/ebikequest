@@ -9,7 +9,7 @@ export const virginiaTrails: Trail[] = [
     title: "Washington & Old Dominion Trail",
     description: "Ride 45 paved miles through Northern Virginia on the W&OD rail-trail—e-bikes welcome under NOVA Parks policy with a 20 mph powered-speed cap on the path.",
     ...EDITORIAL_DEFAULTS,
-    updatedAt: "2026-06-18",
+    updatedAt: "2026-12-29",
     jurisdiction: "virginia",
     location: {
       name: "Northern Virginia",
@@ -200,7 +200,7 @@ export const virginiaTrails: Trail[] = [
     title: "Mount Vernon Trail",
     description: "Scenic 18-mile Potomac riverfront trail from Mount Vernon to Roosevelt Island—Class 1 and 2 e-bikes allowed with NPS pedal-assist and 15 mph rules.",
     ...EDITORIAL_DEFAULTS,
-    updatedAt: "2026-06-18",
+    updatedAt: "2026-12-29",
     jurisdiction: "virginia",
     location: {
       name: "Alexandria to Mount Vernon",
@@ -549,7 +549,7 @@ export const virginiaTrails: Trail[] = [
     title: "High Bridge Trail State Park",
     description: "31 miles of crushed limestone rail-trail capped by a 125-foot-high trestle—Class 1 and 2 e-bikes allowed on Virginia's iconic High Bridge Trail State Park.",
     ...EDITORIAL_DEFAULTS,
-    updatedAt: "2026-06-18",
+    updatedAt: "2026-12-29",
     jurisdiction: "virginia",
     location: {
       name: "Farmville area",
@@ -726,7 +726,7 @@ export const virginiaTrails: Trail[] = [
     title: "New River Trail State Park",
     description: "57 miles of crushed-stone rail-trail along the New River in southwest Virginia—Class 1 and 2 e-bikes welcome; Class 3 prohibited in state parks.",
     ...EDITORIAL_DEFAULTS,
-    updatedAt: "2026-06-18",
+    updatedAt: "2026-12-29",
     jurisdiction: "virginia",
     location: {
       name: "Southwestern Virginia",
@@ -1235,7 +1235,7 @@ export const virginiaTrails: Trail[] = [
     title: "First Landing State Park Trails",
     description: "Coastal Virginia Beach state park with 20 miles of forest trails—Class 1 and 2 e-bikes limited to Cape Henry and Live Oak bike-designated routes.",
     ...EDITORIAL_DEFAULTS,
-    updatedAt: "2026-06-18",
+    updatedAt: "2026-12-29",
     jurisdiction: "virginia",
     location: {
       name: "Virginia Beach, VA",
