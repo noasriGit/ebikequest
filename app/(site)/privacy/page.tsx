@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Privacy" }]}
       />
       <Container className="max-w-3xl py-10">
-        <p className="text-body-sm text-text-muted">Last updated: July 2026</p>
+        <p className="text-body-sm text-text-muted">Last updated: December 2026</p>
 
         <div className="prose-editorial mt-8">
           <section>
