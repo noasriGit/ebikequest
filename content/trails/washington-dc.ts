@@ -47,6 +47,7 @@ export const washingtonDcTrails: Trail[] = [
       "best-ebike-trails-near-washington-dc",
       "best-beginner-ebike-trails-near-dc",
       "best-long-distance-ebike-trails-va-md-dc",
+      "are-class-3-ebikes-allowed-on-trails",
     ],
     images: [trailCoverImages["c-and-o-canal-towpath-dc"]],
     sections: [

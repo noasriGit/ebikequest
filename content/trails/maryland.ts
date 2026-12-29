@@ -46,6 +46,7 @@ export const marylandTrails: Trail[] = [
       "riding-ebikes-in-maryland",
       "best-paved-ebike-trails-in-maryland",
       "best-beginner-ebike-trails-near-dc",
+      "are-class-3-ebikes-allowed-on-trails",
     ],
     images: [trailCoverImages["baltimore-and-ohio-trail"]],
     sections: [
@@ -1067,6 +1068,7 @@ export const marylandTrails: Trail[] = [
       "mid-atlantic-trail-etiquette",
       "riding-ebikes-in-maryland",
       "best-paved-ebike-trails-in-maryland",
+      "best-beginner-ebike-trails-near-dc",
     ],
     images: [trailCoverImages["indian-head-rail-trail"]],
     sections: [
