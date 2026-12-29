@@ -57,6 +57,7 @@ export const virginiaTrails: Trail[] = [
       "riding-ebikes-in-northern-virginia",
       "riding-ebikes-in-arlington",
       "riding-ebikes-in-leesburg",
+      "are-class-3-ebikes-allowed-on-trails",
     ],
     images: [trailCoverImages["washington-and-old-dominion-trail"]],
     sections: [
@@ -240,6 +241,7 @@ export const virginiaTrails: Trail[] = [
       "best-ebike-trails-in-northern-virginia",
       "riding-ebikes-in-alexandria",
       "riding-ebikes-in-arlington",
+      "are-class-3-ebikes-allowed-on-trails",
     ],
     images: [trailCoverImages["mount-vernon-trail"]],
     sections: [
@@ -584,6 +586,7 @@ export const virginiaTrails: Trail[] = [
       "mid-atlantic-trail-etiquette",
       "best-long-distance-ebike-trails-va-md-dc",
       "riding-ebikes-in-virginia",
+      "ebike-battery-care",
     ],
     images: [trailCoverImages["high-bridge-trail"]],
     sections: [
@@ -755,6 +758,9 @@ export const virginiaTrails: Trail[] = [
       "long-distance"
     ],
     relatedGuideSlugs: [
+      "riding-ebikes-in-virginia",
+      "best-long-distance-ebike-trails-va-md-dc",
+      "ebike-battery-care",
       "ebike-classes-explained",
       "mid-atlantic-trail-etiquette"
     ],
@@ -1260,6 +1266,7 @@ export const virginiaTrails: Trail[] = [
       "state-park"
     ],
     relatedGuideSlugs: [
+      "riding-ebikes-in-virginia",
       "ebike-classes-explained",
       "mid-atlantic-trail-etiquette"
     ],

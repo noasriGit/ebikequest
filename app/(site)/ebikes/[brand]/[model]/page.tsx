@@ -27,7 +27,7 @@ import {
   visibleSpecifications,
 } from "@/lib/commerce/publish";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { buildBreadcrumbSchema, buildProductSchema } from "@/lib/seo/structured-data";
+import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/seo/structured-data";
 
 export const dynamicParams = false;
 
@@ -77,19 +77,6 @@ export default async function EbikeModelPage({
     .map((sourceId) => sourceById(model, sourceId))
     .filter((source): source is NonNullable<typeof source> => Boolean(source));
   const rideAccess = rideAccessForModel(model, await getTrails());
-  const productSchema = buildProductSchema({
-    name: `${brand.name} ${model.name}`,
-    description: model.description,
-    path,
-    brandName: brand.name,
-    brandUrl: brand.website,
-    imagePath: model.imagePath,
-    additionalProperties: [
-      { name: "E-bike class", value: classificationStatement(model) },
-      ...specs.map(({ spec }) => ({ name: spec.label, value: formatSpecValue(spec) })),
-    ],
-    mentions: rideAccess.lawLinks.map((link) => ({ name: link.label, path: link.href })),
-  });
 
   const policy = purchaseLinkPolicy(model);
   const retailerLinks = retailerLinksForDisplay(model);
@@ -107,7 +94,12 @@ export default async function EbikeModelPage({
     <>
       <JsonLd
         data={[
-          ...(productSchema ? [productSchema] : []),
+          buildWebPageSchema({
+            title: `${brand.name} ${model.name}`,
+            description: model.description,
+            path,
+            dateModified: model.lastVerifiedAt,
+          }),
           buildBreadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "E-Bikes", path: "/ebikes" },

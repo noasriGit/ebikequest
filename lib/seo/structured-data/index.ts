@@ -144,10 +144,12 @@ export function buildArticleSchema(options: {
     datePublished: toIsoDateTime(options.publishedAt),
     dateModified: toIsoDateTime(options.updatedAt),
     author: buildPersonSchema(options.author),
-    reviewedBy: buildPersonSchema(options.reviewedBy),
     publisher: buildPublisherEntity(),
     image: buildImageObject(imagePath, options.title),
-    mainEntityOfPage: buildWebPageRef(options.path),
+    mainEntityOfPage: {
+      ...buildWebPageRef(options.path),
+      reviewedBy: buildPersonSchema(options.reviewedBy),
+    },
     ...(options.about
       ? {
           about: {
@@ -221,6 +223,7 @@ export function buildItemListSchema(
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    numberOfItems: items.length,
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -238,7 +241,7 @@ export function buildWebPageSchema(options: {
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    ...buildWebPageRef(options.path),
     name: options.title,
     description: options.description,
     url: absoluteUrl(options.path),
@@ -264,70 +267,6 @@ export function buildAboutPageSchema(options: {
     description: options.description,
     url: absoluteUrl(options.path),
     publisher: buildPublisherEntity(),
-  };
-}
-
-/**
- * Product schema for a single verified model page.
- * Omits Review, AggregateRating, Offer, and seller. eBikeQuest is not the merchant.
- * Returns null when the visible record is not strong enough to support the type.
- */
-export function buildProductSchema(options: {
-  name: string;
-  description: string;
-  path: string;
-  brandName: string;
-  brandUrl?: string;
-  imagePath?: string;
-  additionalProperties?: { name: string; value: string }[];
-  mentions?: { name: string; path: string }[];
-}): Record<string, unknown> | null {
-  if (!options.name.trim() || !options.description.trim() || !options.brandName.trim()) {
-    return null;
-  }
-
-  const imagePath = options.imagePath;
-  const imageAllowed =
-    Boolean(imagePath) &&
-    imagePath!.startsWith("/") &&
-    !imagePath!.includes("amazon") &&
-    !imagePath!.includes("amzn.to");
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: options.name,
-    description: options.description,
-    url: absoluteUrl(options.path),
-    brand: {
-      "@type": "Brand",
-      name: options.brandName,
-      ...(options.brandUrl ? { url: options.brandUrl } : {}),
-    },
-    manufacturer: {
-      "@type": "Organization",
-      name: options.brandName,
-      ...(options.brandUrl ? { url: options.brandUrl } : {}),
-    },
-    ...(imageAllowed && imagePath ? { image: buildImageObject(imagePath, options.name) } : {}),
-    ...(options.additionalProperties?.length
-      ? {
-          additionalProperty: options.additionalProperties.map((property) => ({
-            "@type": "PropertyValue",
-            name: property.name,
-            value: property.value,
-          })),
-        }
-      : {}),
-    ...(options.mentions?.length
-      ? {
-          mentions: options.mentions.map((mention) => ({
-            "@type": "WebPage",
-            name: mention.name,
-            url: absoluteUrl(mention.path),
-          })),
-        }
-      : {}),
   };
 }
 

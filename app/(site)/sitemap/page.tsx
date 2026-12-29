@@ -46,7 +46,6 @@ export default async function SitemapPage() {
               name: siteConfig.name,
               url: siteConfig.url,
             },
-            numberOfItems: totalIndexablePages,
           },
           buildBreadcrumbSchema(breadcrumbItems),
           buildItemListSchema(itemListItems),

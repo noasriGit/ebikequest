@@ -7,7 +7,6 @@ import {
   buildArticleSchema,
   buildBreadcrumbSchema,
   buildFaqSchema,
-  buildProductSchema,
   buildTrailPlaceSchema,
   toJsonLdDocument,
 } from "../lib/seo/structured-data";
@@ -43,7 +42,7 @@ function validateMetaDescription(description: string, label: string) {
   }
 }
 
-function collectEmptyFields(value: unknown, pathPrefix = ""): string[] {
+function collectJsonLdIssues(value: unknown, pathPrefix = ""): string[] {
   if (value == null) {
     return pathPrefix ? [pathPrefix] : [];
   }
@@ -65,23 +64,34 @@ function collectEmptyFields(value: unknown, pathPrefix = ""): string[] {
 
   if (Array.isArray(value)) {
     return value.flatMap((entry, index) =>
-      collectEmptyFields(entry, `${pathPrefix}[${index}]`),
+      collectJsonLdIssues(entry, `${pathPrefix}[${index}]`),
     );
   }
 
   if (typeof value === "object") {
-    return Object.entries(value as Record<string, unknown>).flatMap(([key, entry]) =>
-      collectEmptyFields(entry, pathPrefix ? `${pathPrefix}.${key}` : key),
+    const node = value as Record<string, unknown>;
+    const issues = Object.entries(node).flatMap(([key, entry]) =>
+      collectJsonLdIssues(entry, pathPrefix ? `${pathPrefix}.${key}` : key),
     );
+    if (node["@type"] === "Article" && "reviewedBy" in node) {
+      issues.push(`${pathPrefix}.reviewedBy (belongs on the WebPage)`);
+    }
+    if (node["@type"] === "CollectionPage" && "numberOfItems" in node) {
+      issues.push(`${pathPrefix}.numberOfItems (belongs on the ItemList)`);
+    }
+    if (node["@type"] === "Product" && !node.review && !node.aggregateRating && !node.offers) {
+      issues.push(`${pathPrefix} (Product has no review, aggregateRating, or offers)`);
+    }
+    return issues;
   }
 
   return [];
 }
 
 function validateJsonLd(label: string, schema: Record<string, unknown>) {
-  const issues = collectEmptyFields(schema);
+  const issues = collectJsonLdIssues(schema);
   for (const issue of issues) {
-    error(`${label}: JSON-LD has empty/invalid field at ${issue}`);
+    error(`${label}: JSON-LD has an empty or invalid field at ${issue}`);
   }
 }
 
@@ -210,41 +220,6 @@ function validateSiteConfig() {
   }
 }
 
-function validateProductSchemaGuard() {
-  const schema = buildProductSchema({
-    name: "Example Model",
-    description: "A sourced e-bike profile used only to verify structured data rules.",
-    path: "/ebikes/example/model",
-    brandName: "Example",
-    imagePath: "https://m.media-amazon.com/images/example.jpg",
-    additionalProperties: [{ name: "Motor", value: "250 W" }],
-  });
-
-  if (!schema) {
-    error("Product schema helper returned null for a complete model fixture");
-    return;
-  }
-
-  const serialized = JSON.stringify(schema);
-  if (/"@type":"AggregateRating"|"@type":"Review"|aggregateRating|"review":/.test(serialized)) {
-    error("Product schema must not include Review or AggregateRating");
-  }
-  if (serialized.includes('"seller"') || serialized.includes('"offers"')) {
-    error("Product schema must not treat eBikeQuest as a seller or invent an offer");
-  }
-  if (serialized.includes("amazon")) {
-    error("Product schema included a remote retailer image");
-  }
-
-  const empty = buildProductSchema({
-    name: "",
-    description: "",
-    path: "/ebikes/example/model",
-    brandName: "",
-  });
-  if (empty) error("Product schema helper emitted a type for an empty model");
-}
-
 function validateSafetyPageSources() {
   if (!isIsoDate(safetyPage.lastVerifiedAt)) {
     error("Safety page is missing a real lastVerifiedAt date");
@@ -267,7 +242,6 @@ function validateSafetyPageSources() {
 }
 
 validateSiteConfig();
-validateProductSchemaGuard();
 validateSafetyPageSources();
 validateTrails();
 validateGuides();
