@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Privacy" }]}
       />
       <Container className="max-w-3xl py-10">
-        <p className="text-body-sm text-text-muted">Last updated: July 2026</p>
+        <p className="text-body-sm text-text-muted">Last updated: December 2026</p>
 
         <div className="prose-editorial mt-8">
           <section>
@@ -83,6 +83,14 @@ export default function PrivacyPage() {
               resources, retailers, and other third-party destinations. When you follow an outbound
               link, you leave our site and become subject to that site&apos;s terms and privacy
               practices.
+            </p>
+            <p>
+              Our homepage trailer uses YouTube’s privacy-enhanced player. Loading or playing
+              the video connects your browser to YouTube, which handles information under the{" "}
+              <a href="https://policies.google.com/privacy" className="link-editorial">
+                Google Privacy Policy
+              </a>
+              .
             </p>
             <p>
               Some future pages may include affiliate links. If you purchase through an affiliate

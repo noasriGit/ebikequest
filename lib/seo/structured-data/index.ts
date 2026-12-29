@@ -86,6 +86,29 @@ export function buildWebSiteSchema() {
   };
 }
 
+export function buildVideoSchema(video: {
+  title: string;
+  description: string;
+  watchUrl: string;
+  embedUrl: string;
+  thumbnailUrl: string;
+  uploadDate: string;
+  duration: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.description,
+    url: video.watchUrl,
+    embedUrl: video.embedUrl,
+    thumbnailUrl: [video.thumbnailUrl],
+    uploadDate: video.uploadDate,
+    duration: video.duration,
+    creator: buildOrganizationEntity(),
+  };
+}
+
 export function buildBreadcrumbSchema(
   items: { name: string; path: string }[],
 ) {
