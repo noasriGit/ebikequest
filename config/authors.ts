@@ -1,11 +1,12 @@
 import type { Author, Reviewer } from "@/types/content";
 
-export const EDITORIAL_TEAM: Author = {
+export const EDITORIAL_TEAM = {
   id: "ebikequest-editorial-team",
   name: "eBikeQuest Editorial Team",
   role: "staff",
   title: "Platform Research & Verification",
-};
+  url: "/editorial-standards#author-standards",
+} satisfies Author;
 
 export const EDITORIAL_REVIEW: Omit<Reviewer, "reviewedAt"> = {
   id: "ebikequest-editorial-team",

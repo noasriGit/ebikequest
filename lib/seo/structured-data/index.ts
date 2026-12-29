@@ -1,3 +1,4 @@
+import { EDITORIAL_TEAM } from "@/config/authors";
 import { siteConfig } from "@/config/site";
 import type { VerifiedRetailerOffer } from "@/lib/commerce/retailer-offers";
 import type { Author, FAQItem, Reviewer } from "@/types/content";
@@ -114,14 +115,25 @@ export function buildFaqSchema(faq: FAQItem[]) {
   };
 }
 
-export function buildPersonSchema(person: Author | Reviewer) {
+function buildEditorialCredit(credit: Author | Reviewer) {
+  if (credit.id === EDITORIAL_TEAM.id) {
+    const url = absoluteUrl(EDITORIAL_TEAM.url);
+    return {
+      "@type": "Organization",
+      "@id": url,
+      name: EDITORIAL_TEAM.name,
+      url,
+    };
+  }
+
   return {
     "@type": "Person",
-    name: person.name,
-    ...("credentials" in person && person.credentials
-      ? { jobTitle: person.credentials }
+    name: credit.name,
+    ...("credentials" in credit && credit.credentials
+      ? { jobTitle: credit.credentials }
       : {}),
-    ...("title" in person && person.title ? { jobTitle: person.title } : {}),
+    ...("title" in credit && credit.title ? { jobTitle: credit.title } : {}),
+    ...("url" in credit && credit.url ? { url: new URL(credit.url, siteConfig.url).href } : {}),
   };
 }
 
@@ -146,12 +158,12 @@ export function buildArticleSchema(options: {
     url: absoluteUrl(options.path),
     datePublished: toIsoDateTime(options.publishedAt),
     dateModified: toIsoDateTime(options.updatedAt),
-    author: buildPersonSchema(options.author),
+    author: buildEditorialCredit(options.author),
     publisher: buildPublisherEntity(),
     image: buildImageObject(imagePath, options.title),
     mainEntityOfPage: {
       ...buildWebPageRef(options.path),
-      reviewedBy: buildPersonSchema(options.reviewedBy),
+      reviewedBy: buildEditorialCredit(options.reviewedBy),
     },
     ...(options.about
       ? {
