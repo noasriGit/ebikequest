@@ -9,7 +9,7 @@ export const marylandTrails: Trail[] = [
     title: "B&A Trail",
     description: "Paved 13-mile Anne Arundel rail-trail from Annapolis to Glen Burnie. E-bikes allowed on county trails with a 15 mph speed limit and scenic history stops.",
     ...EDITORIAL_DEFAULTS,
-    updatedAt: "2026-06-18",
+    updatedAt: "2026-12-29",
     jurisdiction: "maryland",
     location: {
       name: "Anne Arundel County",
@@ -1032,7 +1032,7 @@ export const marylandTrails: Trail[] = [
     title: "Indian Head Rail Trail",
     description: "Flat 13-mile paved Charles County rail-trail through Mattawoman Creek forests—from White Plains to Indian Head with minimal road crossings.",
     ...EDITORIAL_DEFAULTS,
-    updatedAt: "2026-06-18",
+    updatedAt: "2026-12-29",
     jurisdiction: "maryland",
     location: {
       name: "Charles County",

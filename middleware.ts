@@ -6,6 +6,21 @@ import { isPublicJurisdiction } from "@/config/jurisdictions";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  const indexNowKey = process.env.INDEXNOW_KEY;
+  if (
+    indexNowKey &&
+    pathname === `/${indexNowKey}.txt` &&
+    (request.method === "GET" || request.method === "HEAD")
+  ) {
+    return new NextResponse(request.method === "HEAD" ? null : indexNowKey, {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex",
+      },
+    });
+  }
+
   if (manualRedirects[pathname]) {
     const target = manualRedirects[pathname];
     if (target.includes("/trails/") || target.includes("/laws/")) {
@@ -37,5 +52,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/trails/:path*", "/laws/:path*"],
+  matcher: ["/trails/:path*", "/laws/:path*", "/:key([a-f0-9]{32}).txt"],
 };
