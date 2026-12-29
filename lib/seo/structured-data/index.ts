@@ -65,6 +65,7 @@ export function buildOrganizationSchema() {
     ...buildPublisherEntity(),
     description: siteConfig.description,
     email: siteConfig.helpEmail,
+    sameAs: [siteConfig.youtubeChannelUrl],
     parentOrganization: {
       "@type": "Organization",
       ...siteConfig.operator,

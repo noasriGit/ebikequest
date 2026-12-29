@@ -340,6 +340,9 @@ export function ResearchHome({
             eBikeQuest is operated by{" "}
             <a href={siteConfig.operator.url} className="link-editorial">
               {siteConfig.operator.name}
+            </a>. Find us on{" "}
+            <a href={siteConfig.youtubeChannelUrl} className="link-editorial">
+              YouTube
             </a>.
           </p>
         </Container>
