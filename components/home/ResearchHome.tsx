@@ -336,6 +336,12 @@ export function ResearchHome({
               Affiliate disclosure
             </Link>
           </p>
+          <p className="mt-3 text-body-sm text-text-secondary">
+            eBikeQuest is operated by{" "}
+            <a href={siteConfig.operator.url} className="link-editorial">
+              {siteConfig.operator.name}
+            </a>.
+          </p>
         </Container>
       </section>
 

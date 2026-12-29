@@ -22,6 +22,7 @@ import {
   buildArticleSchema,
   buildBreadcrumbSchema,
   buildFaqSchema,
+  buildItemListSchema,
   buildWebPageSchema,
 } from "@/lib/seo/structured-data";
 
@@ -70,6 +71,13 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
   const reviewer = withReviewDate(brand.lastVerifiedAt);
   const pageTitle = brand.seo?.title ?? brand.name;
   const publicModelSlugs = new Set(models.map((model) => model.slug));
+  const lineup = (brand.lineup ?? []).map((row) => ({
+    ...row,
+    path: row.modelSlug && publicModelSlugs.has(row.modelSlug)
+      ? `/ebikes/${brand.slug}/${row.modelSlug}`
+      : undefined,
+  }));
+  const updatedAt = brand.updatedAt ?? brand.lastVerifiedAt;
 
   return (
     <>
@@ -79,14 +87,14 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
             title: pageTitle,
             description: brand.description,
             path,
-            dateModified: brand.lastVerifiedAt,
+            dateModified: updatedAt,
           }),
           buildArticleSchema({
             title: pageTitle,
             description: brand.description,
             path,
             publishedAt: brand.publishedAt,
-            updatedAt: brand.lastVerifiedAt,
+            updatedAt,
             author: EDITORIAL_TEAM,
             reviewedBy: reviewer,
             about: { name: brand.name, url: brand.website },
@@ -97,6 +105,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
             { name: brand.name, path },
           ]),
           ...(brand.faq?.length ? [buildFaqSchema(brand.faq)] : []),
+          ...(lineup.length > 1 ? [buildItemListSchema(lineup)] : []),
         ]}
       />
       <section className="border-b border-[color-mix(in_srgb,var(--text-primary)_12%,transparent)]">
@@ -198,7 +207,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
                   </a>
                 </li>
               ))}
-              {brand.lineup?.length ? (
+              {lineup.length ? (
                 <li>
                   <a href="#lineup" className="link-editorial">
                     Model lineup
@@ -239,7 +248,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
           ))}
         </article>
 
-        {brand.lineup?.length ? (
+        {lineup.length ? (
           <section className="mt-10" aria-labelledby="lineup">
             <h2 id="lineup" className="text-heading-md text-text-primary">
               Model lineup
@@ -248,11 +257,8 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
               <p className="mt-3 max-w-3xl text-body-sm text-text-secondary">{brand.lineupNotes}</p>
             ) : null}
             <ul className="mt-4 border-t border-[color-mix(in_srgb,var(--text-muted)_18%,transparent)] md:hidden">
-              {brand.lineup.map((row) => {
-                const href =
-                  row.modelSlug && publicModelSlugs.has(row.modelSlug)
-                    ? `/ebikes/${brand.slug}/${row.modelSlug}`
-                    : undefined;
+              {lineup.map((row) => {
+                const href = row.path;
                 return (
                   <li key={row.id} className="border-b border-[color-mix(in_srgb,var(--text-muted)_18%,transparent)] py-4">
                     <h3 className="font-medium text-text-primary">
@@ -281,11 +287,8 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
                   </tr>
                 </thead>
                 <tbody>
-                  {brand.lineup.map((row) => {
-                    const href =
-                      row.modelSlug && publicModelSlugs.has(row.modelSlug)
-                        ? `/ebikes/${brand.slug}/${row.modelSlug}`
-                        : undefined;
+                  {lineup.map((row) => {
+                    const href = row.path;
                     return (
                       <tr key={row.id}>
                         <th scope="row">

@@ -3,6 +3,8 @@ import type { VerifiedRetailerOffer } from "@/lib/commerce/retailer-offers";
 import type { Author, FAQItem, Reviewer } from "@/types/content";
 
 const CANONICAL_SITE_URL = "https://www.ebikequest.com";
+const ORGANIZATION_ID = `${CANONICAL_SITE_URL}/#organization`;
+const WEBSITE_ID = `${CANONICAL_SITE_URL}/#website`;
 const DEFAULT_IMAGE_PATH = "/images/hero.jpg";
 const PUBLISHER_LOGO_URL = `${CANONICAL_SITE_URL}/apple-touch-icon.png`;
 
@@ -40,6 +42,7 @@ function buildWebPageRef(path: string, name?: string) {
 export function buildOrganizationEntity() {
   return {
     "@type": "Organization" as const,
+    "@id": ORGANIZATION_ID,
     name: siteConfig.name,
     url: CANONICAL_SITE_URL,
   };
@@ -47,9 +50,7 @@ export function buildOrganizationEntity() {
 
 function buildPublisherEntity() {
   return {
-    "@type": "Organization" as const,
-    name: siteConfig.name,
-    url: CANONICAL_SITE_URL,
+    ...buildOrganizationEntity(),
     logo: {
       "@type": "ImageObject",
       url: PUBLISHER_LOGO_URL,
@@ -60,15 +61,14 @@ function buildPublisherEntity() {
 export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: CANONICAL_SITE_URL,
+    ...buildPublisherEntity(),
     description: siteConfig.description,
-    publishingPrinciples: `${CANONICAL_SITE_URL}/editorial-standards`,
-    logo: {
-      "@type": "ImageObject",
-      url: PUBLISHER_LOGO_URL,
+    email: siteConfig.helpEmail,
+    parentOrganization: {
+      "@type": "Organization",
+      ...siteConfig.operator,
     },
+    publishingPrinciples: `${CANONICAL_SITE_URL}/editorial-standards`,
   };
 }
 
@@ -76,9 +76,11 @@ export function buildWebSiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: siteConfig.name,
     url: CANONICAL_SITE_URL,
     description: siteConfig.description,
+    publisher: buildOrganizationEntity(),
   };
 }
 
@@ -219,7 +221,7 @@ export function buildLawDatasetSchema(options: {
 }
 
 export function buildItemListSchema(
-  items: { name: string; path: string }[],
+  items: { name: string; path?: string }[],
 ) {
   return {
     "@context": "https://schema.org",
@@ -229,7 +231,7 @@ export function buildItemListSchema(
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      url: absoluteUrl(item.path),
+      ...(item.path ? { url: absoluteUrl(item.path) } : {}),
     })),
   };
 }
@@ -249,6 +251,7 @@ export function buildWebPageSchema(options: {
     ...(options.dateModified ? { dateModified: toIsoDateTime(options.dateModified) } : {}),
     isPartOf: {
       "@type": "WebSite",
+      "@id": WEBSITE_ID,
       name: siteConfig.name,
       url: CANONICAL_SITE_URL,
     },

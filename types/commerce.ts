@@ -225,6 +225,7 @@ export interface Brand {
   officialSources?: EvidenceSource[];
   /** First publication date. Do not change this on a later research refresh. */
   publishedAt?: string;
+  updatedAt?: string;
   lastVerifiedAt?: string;
   seo?: { title?: string; noIndex?: boolean };
 }
