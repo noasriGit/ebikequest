@@ -402,6 +402,10 @@ export function getBrandPublicationIssues(brand: Brand): string[] {
   }
   if (!isIsoDate(brand.publishedAt)) issues.push("no publishedAt");
   if (!isIsoDate(brand.lastVerifiedAt)) issues.push("no lastVerifiedAt");
+  if (brand.updatedAt != null &&
+      (!isIsoDate(brand.updatedAt.slice(0, 10)) || !Number.isFinite(Date.parse(brand.updatedAt)))) {
+    issues.push("invalid updatedAt");
+  }
   if (!isHttpUrl(brand.website)) issues.push("missing first-party website");
   if ((brand.description?.trim().length ?? 0) < MIN_BRAND_DESCRIPTION) {
     issues.push("overview is too thin for a brand page");

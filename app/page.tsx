@@ -1,4 +1,5 @@
 import { ResearchHome } from "@/components/home/ResearchHome";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 import {
   getFeaturedTrails,
@@ -9,6 +10,7 @@ import {
 } from "@/lib/content";
 import { getBrands, getModels } from "@/lib/content/commerce";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildWebPageSchema } from "@/lib/seo/structured-data";
 import { getHomeHeroImage } from "@/lib/utils/images";
 
 export const metadata = {
@@ -37,18 +39,26 @@ export default async function HomePage() {
     .slice(0, 5);
 
   return (
-    <ResearchHome
-      heroImage={getHomeHeroImage()}
-      trailCount={trails.length}
-      guideCount={guides.length}
-      jurisdictionCount={jurisdictions.length}
-      modelCount={models.length}
-      brandCount={brands.length}
-      brands={brands}
-      featuredTrails={featuredTrails}
-      lawRows={lawHub.comparisonMatrix}
-      buyingGuides={buyingGuides}
-      latestGuides={latestGuides}
-    />
+    <>
+      <JsonLd data={buildWebPageSchema({
+        title: "Find the right e-bike",
+        description: siteConfig.description,
+        path: "/",
+        dateModified: "2026-12-29",
+      })} />
+      <ResearchHome
+        heroImage={getHomeHeroImage()}
+        trailCount={trails.length}
+        guideCount={guides.length}
+        jurisdictionCount={jurisdictions.length}
+        modelCount={models.length}
+        brandCount={brands.length}
+        brands={brands}
+        featuredTrails={featuredTrails}
+        lawRows={lawHub.comparisonMatrix}
+        buyingGuides={buyingGuides}
+        latestGuides={latestGuides}
+      />
+    </>
   );
 }
