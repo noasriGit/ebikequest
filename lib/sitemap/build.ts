@@ -197,7 +197,7 @@ export async function buildSitemapEntries(): Promise<SitemapEntry[]> {
       contentType: "model",
       category: "Research",
       subcategory: brand?.name,
-      updatedAt: model.lastVerifiedAt,
+      updatedAt: model.updatedAt ?? model.lastVerifiedAt,
       indexable: true,
       parentPath: `/brands/${model.brandSlug}`,
       sortPriority: 68,

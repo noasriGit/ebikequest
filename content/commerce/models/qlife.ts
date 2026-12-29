@@ -5,7 +5,7 @@ const accessedAt = "2026-09-28";
 const cityoneSource = {
   id: "cityone-page",
   title: "Qlife Cityone Plus product page",
-  url: "https://www.qlifebike.com/products/cityone-2-0-commute-electric-bike",
+  url: "https://www.qlifebike.com/products/cityone-plus-step-thru-electric-commuter-bike",
   publisher: "Qlife",
   role: "manufacturer" as const,
   accessedAt,
@@ -43,6 +43,7 @@ export const qlifeModels: EbikeModel[] = [
     bikeType: "commuter",
     handsOnTested: false,
     safetyReviewed: true,
+    updatedAt: "2026-12-29",
     lastVerifiedAt: accessedAt,
     classification: {
       determinable: false,
@@ -150,9 +151,10 @@ export const qlifeModels: EbikeModel[] = [
         id: "cityone-manufacturer",
         retailer: "manufacturer",
         retailerName: "Qlife",
-        href: "https://www.qlifebike.com/products/cityone-2-0-commute-electric-bike",
+        href: "https://www.qlifebike.com/products/cityone-plus-step-thru-electric-commuter-bike?variant=52499678724277",
         isAffiliate: false,
         label: "View on Qlife's site",
+        offerVariant: { sku: "EB69US01HP-V", label: "Black / Standard" },
       },
     ],
     relatedGuideSlugs: [
@@ -174,6 +176,7 @@ export const qlifeModels: EbikeModel[] = [
     bikeType: "other",
     handsOnTested: false,
     safetyReviewed: true,
+    updatedAt: "2026-12-29",
     lastVerifiedAt: accessedAt,
     classification: {
       determinable: true,
@@ -281,9 +284,10 @@ export const qlifeModels: EbikeModel[] = [
         id: "spark-manufacturer",
         retailer: "manufacturer",
         retailerName: "Qlife",
-        href: "https://www.qlifebike.com/products/spark-moped-style-e-bike",
+        href: "https://www.qlifebike.com/products/spark-moped-style-e-bike?variant=45195124244661",
         isAffiliate: false,
         label: "View on Qlife's site",
+        offerVariant: { sku: "EB42US01HP", label: "Black / Single Battery" },
       },
     ],
     relatedGuideSlugs: [

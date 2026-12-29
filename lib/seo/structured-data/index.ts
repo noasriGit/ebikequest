@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import type { VerifiedRetailerOffer } from "@/lib/commerce/retailer-offers";
 import type { Author, FAQItem, Reviewer } from "@/types/content";
 
 const CANONICAL_SITE_URL = "https://www.ebikequest.com";
@@ -267,6 +268,41 @@ export function buildAboutPageSchema(options: {
     description: options.description,
     url: absoluteUrl(options.path),
     publisher: buildPublisherEntity(),
+  };
+}
+
+export function buildProductOfferSchema(options: {
+  name: string;
+  description: string;
+  path: string;
+  brandName: string;
+  offer: VerifiedRetailerOffer;
+}) {
+  const { offer } = options;
+  const pageUrl = absoluteUrl(options.path);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${pageUrl}#product`,
+    name: `${options.name} (${offer.variant})`,
+    description: options.description,
+    url: pageUrl,
+    sku: offer.sku,
+    image: offer.imageUrl,
+    brand: { "@type": "Brand", name: options.brandName },
+    offers: {
+      "@type": "Offer",
+      url: offer.href,
+      price: offer.price,
+      priceCurrency: offer.currency,
+      availability: `https://schema.org/${offer.availability}`,
+      seller: {
+        "@type": "Organization",
+        name: offer.retailerName,
+        url: new URL(offer.href).origin,
+      },
+    },
   };
 }
 

@@ -527,6 +527,7 @@ export function getModelPublicationIssues(model: EbikeModel, brands: Brand[]): s
     issues.push("editorial summary is too thin");
   }
   if (!isIsoDate(model.lastVerifiedAt)) issues.push("no lastVerifiedAt");
+  if (model.updatedAt != null && !isIsoDate(model.updatedAt)) issues.push("invalid updatedAt");
   if (model.safetyReviewed !== true) issues.push("safety review not completed");
 
   const sources = collectModelSources(model);

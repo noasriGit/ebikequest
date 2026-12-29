@@ -163,6 +163,7 @@ export interface RetailerLink {
   isAffiliate: boolean;
   label?: string;
   sourceId?: string;
+  offerVariant?: { sku: string; label: string };
 }
 
 export interface BrandResearchSection {
@@ -281,6 +282,7 @@ export interface EbikeModel {
   amazonLink?: RetailerLink;
   /** Local site image only. Do not store remote Amazon image URLs. */
   imagePath?: string;
+  updatedAt?: string;
   lastVerifiedAt?: string;
   /**
    * Must stay false unless eBikeQuest has actually ridden or measured the bike.
