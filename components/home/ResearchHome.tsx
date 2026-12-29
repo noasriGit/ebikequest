@@ -9,7 +9,7 @@ import { ScrollScale } from "@/components/motion/ScrollScale";
 import { ClassReferenceTable } from "@/components/research/ClassReferenceTable";
 import { siteConfig } from "@/config/site";
 import { editorialImage, roleForBikeTypes } from "@/config/editorial-images";
-import { homeEditorialContent } from "@/content/static/marketing";
+import { homeEditorialContent, homeTrailer } from "@/content/static/marketing";
 import { GUIDE_CATEGORY_LABELS } from "@/lib/content/guides";
 import { getJurisdictionName } from "@/lib/content/jurisdictions";
 import type { Guide } from "@/types/guide";
@@ -163,6 +163,37 @@ export function ResearchHome({
             </p>
             <p className="mt-4 text-body-sm text-text-secondary">{copy.heroLede}</p>
           </div>
+        </Container>
+      </section>
+
+      <section
+        id="channel-trailer"
+        aria-labelledby="channel-trailer-title"
+        className="border-b border-[color-mix(in_srgb,var(--text-primary)_12%,transparent)] bg-surface-sunken"
+      >
+        <Container className="grid items-center gap-8 py-14 md:py-20 lg:grid-cols-12 lg:gap-12">
+          <div className="max-w-xl lg:col-span-5">
+            <h2 id="channel-trailer-title" className="text-heading-lg text-text-primary">
+              Meet eBikeQuest
+            </h2>
+            <p className="mt-4 font-reading text-lg leading-relaxed text-text-secondary">
+              {homeTrailer.description}
+            </p>
+            <a href={homeTrailer.watchUrl} className="link-editorial mt-5 inline-block">
+              Watch the trailer on YouTube
+            </a>
+          </div>
+          <iframe
+            src={homeTrailer.embedUrl}
+            title={homeTrailer.title}
+            width={1280}
+            height={720}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture"
+            allowFullScreen
+            className="aspect-video h-auto w-full border-0 bg-surface-ink lg:col-span-7"
+          />
         </Container>
       </section>
 

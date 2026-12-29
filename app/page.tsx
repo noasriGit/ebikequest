@@ -1,6 +1,7 @@
 import { ResearchHome } from "@/components/home/ResearchHome";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
+import { homeTrailer } from "@/content/static/marketing";
 import {
   getFeaturedTrails,
   getGuides,
@@ -10,7 +11,7 @@ import {
 } from "@/lib/content";
 import { getBrands, getModels } from "@/lib/content/commerce";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { buildWebPageSchema } from "@/lib/seo/structured-data";
+import { buildVideoSchema, buildWebPageSchema } from "@/lib/seo/structured-data";
 import { getHomeHeroImage } from "@/lib/utils/images";
 
 export const metadata = {
@@ -40,12 +41,17 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd data={buildWebPageSchema({
-        title: "Find the right e-bike",
-        description: siteConfig.description,
-        path: "/",
-        dateModified: "2026-12-29",
-      })} />
+      <JsonLd
+        data={[
+          buildWebPageSchema({
+            title: "Find the right e-bike",
+            description: siteConfig.description,
+            path: "/",
+            dateModified: "2026-12-29",
+          }),
+          buildVideoSchema(homeTrailer),
+        ]}
+      />
       <ResearchHome
         heroImage={getHomeHeroImage()}
         trailCount={trails.length}

@@ -85,6 +85,14 @@ export default function PrivacyPage() {
               practices.
             </p>
             <p>
+              Our homepage trailer uses YouTube’s privacy-enhanced player. Loading or playing
+              the video connects your browser to YouTube, which handles information under the{" "}
+              <a href="https://policies.google.com/privacy" className="link-editorial">
+                Google Privacy Policy
+              </a>
+              .
+            </p>
+            <p>
               Some future pages may include affiliate links. If you purchase through an affiliate
               link, we may earn a commission at no extra cost to you. Affiliate relationships are
               described in our{" "}

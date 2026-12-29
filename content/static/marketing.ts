@@ -62,3 +62,14 @@ export const homeEditorialContent = {
     "Trail and law coverage is live for Virginia, Maryland, and Washington DC. Each listing keeps its own source and verification date.",
   latestLede: "Recent rider guides. These stay separate from future model profiles.",
 };
+
+export const homeTrailer = {
+  title: "Welcome to eBikeQuest | Trail Guides, E-Bike Laws & Bike Research",
+  description:
+    "A short introduction to eBikeQuest’s Mid-Atlantic trail guides, e-bike laws in Virginia, Maryland, and Washington, DC, and bike research based on published sources.",
+  watchUrl: "https://www.youtube.com/watch?v=hmu5ZOumya8",
+  embedUrl: "https://www.youtube-nocookie.com/embed/hmu5ZOumya8",
+  thumbnailUrl: "https://i.ytimg.com/vi/hmu5ZOumya8/maxresdefault.jpg",
+  uploadDate: "2026-12-29T12:48:50-08:00",
+  duration: "PT39.2S",
+};
