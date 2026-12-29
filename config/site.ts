@@ -13,6 +13,7 @@ export const siteConfig = {
     "Research e-bikes against class rules, state laws, and trail access. Independent reporting for riders in Virginia, Maryland, and Washington DC.",
   url: canonicalSiteUrl(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ebikequest.com"),
   helpEmail: "help@ebikequest.com",
+  youtubeChannelUrl: "https://www.youtube.com/@ebikequest",
   operator: {
     name: "NV Digital Consulting",
     url: "https://www.nvdigitalconsulting.com/",
