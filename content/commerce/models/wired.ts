@@ -15,6 +15,7 @@ export const wiredModels: EbikeModel[] = [
     bikeType: "other",
     handsOnTested: false,
     safetyReviewed: true,
+    updatedAt: "2026-12-29",
     lastVerifiedAt: accessedAt,
     classification: {
       determinable: false,
@@ -112,9 +113,10 @@ export const wiredModels: EbikeModel[] = [
         id: "wired-freedom-manufacturer",
         retailer: "manufacturer",
         retailerName: "Wired",
-        href: "https://wiredebikes.com/products/wired-freedom",
+        href: "https://wiredebikes.com/products/wired-freedom?variant=42941183328463",
         isAffiliate: false,
         label: "View on Wired's site",
+        offerVariant: { sku: "FB09-26", label: "Blue" },
       },
     ],
     relatedGuideSlugs: [

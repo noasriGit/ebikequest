@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import {
   AffiliateDisclosure,
   AmazonAssociateDisclosure,
@@ -9,6 +11,7 @@ import { Container } from "@/components/layout/Container";
 import { editorialImage, roleForBikeTypes } from "@/config/editorial-images";
 import { Breadcrumbs } from "@/components/navigation/Breadcrumbs";
 import { DiscoveryLinks } from "@/components/research/DiscoveryLinks";
+import { ExpiringRetailerOffer } from "@/components/research/ExpiringRetailerOffer";
 import { RideAccess } from "@/components/research/RideAccess";
 import { SafetyNotices, SafetyReviewNote } from "@/components/research/SafetyNotices";
 import { SourceList } from "@/components/research/SourceList";
@@ -16,6 +19,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getBrand, getModel, getModels } from "@/lib/content/commerce";
 import { getTrails } from "@/lib/content/trails";
 import { rideAccessForModel } from "@/lib/commerce/ride-access";
+import { getVerifiedRetailerOffer, retailerAvailability } from "@/lib/commerce/retailer-offers";
 import { getModelBrandLink, getModelRegulatoryLinks } from "@/lib/commerce/relationships";
 import {
   classificationStatement,
@@ -27,7 +31,7 @@ import {
   visibleSpecifications,
 } from "@/lib/commerce/publish";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { buildBreadcrumbSchema, buildWebPageSchema } from "@/lib/seo/structured-data";
+import { buildBreadcrumbSchema, buildProductOfferSchema, buildWebPageSchema } from "@/lib/seo/structured-data";
 
 export const dynamicParams = false;
 
@@ -61,6 +65,7 @@ export default async function EbikeModelPage({
 }: {
   params: Promise<{ brand: string; model: string }>;
 }) {
+  await connection();
   const { brand: brandSlug, model: modelSlug } = await params;
   const model = await getModel(brandSlug, modelSlug);
   const brand = model ? await getBrand(brandSlug) : null;
@@ -76,13 +81,22 @@ export default async function EbikeModelPage({
   const classSources = (model.classification?.sourceIds ?? [])
     .map((sourceId) => sourceById(model, sourceId))
     .filter((source): source is NonNullable<typeof source> => Boolean(source));
-  const rideAccess = rideAccessForModel(model, await getTrails());
-
   const policy = purchaseLinkPolicy(model);
   const retailerLinks = retailerLinksForDisplay(model);
+  const [trails, offer, brandLink] = await Promise.all([
+    getTrails(),
+    getVerifiedRetailerOffer(retailerLinks),
+    getModelBrandLink(model),
+  ]);
+  const rideAccess = rideAccessForModel(model, trails);
   const hasAffiliate = retailerLinks.some((link) => link.isAffiliate);
   const hasAmazonAffiliate = retailerLinks.some((link) => link.isAffiliate && link.retailer === "amazon");
-  const brandLink = await getModelBrandLink(model);
+  const modelName = `${brand.name} ${model.name}`;
+  const quotePrice = offer ? new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: offer.currency,
+  }).format(Number(offer.price)) : null;
+  const checkedAt = offer ? new Date(offer.checkedAt) : null;
   const regulatoryLinks = getModelRegulatoryLinks(model);
   const category = specs.some(({ spec }) => spec.key === "bike-type") ? undefined : model.bikeType;
   const figureSpecs = specs
@@ -95,10 +109,10 @@ export default async function EbikeModelPage({
       <JsonLd
         data={[
           buildWebPageSchema({
-            title: `${brand.name} ${model.name}`,
+            title: modelName,
             description: model.description,
             path,
-            dateModified: model.lastVerifiedAt,
+            dateModified: model.updatedAt ?? model.lastVerifiedAt,
           }),
           buildBreadcrumbSchema([
             { name: "Home", path: "/" },
@@ -236,6 +250,46 @@ export default async function EbikeModelPage({
             ) : null}
             {hasAffiliate ? <AffiliateDisclosure variant="compact" className="mt-4" /> : null}
             {hasAmazonAffiliate ? <AmazonAssociateDisclosure variant="inline" className="mt-3" /> : null}
+            {offer && checkedAt ? (
+              <ExpiringRetailerOffer key={offer.expiresAt} expiresAt={offer.expiresAt}>
+                <JsonLd data={buildProductOfferSchema({
+                  name: modelName,
+                  description: model.description,
+                  path,
+                  brandName: brand.name,
+                  offer,
+                })} />
+                <div className="mt-5 flex flex-wrap items-center gap-5 rounded-[var(--radius-md)] border border-[color-mix(in_srgb,var(--text-muted)_18%,transparent)] p-4">
+                  <Image
+                    src={offer.imageUrl}
+                    alt={`${modelName} (${offer.variant})`}
+                    width={160}
+                    height={160}
+                    unoptimized
+                    className="aspect-square h-auto w-28 object-contain"
+                  />
+                  <div>
+                    <h3 className="font-semibold text-text-primary">{modelName} ({offer.variant})</h3>
+                    <p className="mt-1 text-text-secondary">
+                      {offer.retailerName} · {quotePrice} {offer.currency} · {retailerAvailability[offer.availability]}
+                    </p>
+                    <p className="mt-1 text-body-sm text-text-muted">
+                      Checked{" "}
+                      <time dateTime={checkedAt.toISOString()}>
+                        {checkedAt.toLocaleString("en-US", {
+                          timeZone: "UTC",
+                          month: "short",
+                          day: "numeric",
+                          hour: "numeric",
+                          minute: "2-digit",
+                          timeZoneName: "short",
+                        })}
+                      </time>
+                    </p>
+                  </div>
+                </div>
+              </ExpiringRetailerOffer>
+            ) : null}
             <ul className="mt-4 space-y-2">
               {retailerLinks.map((link) => (
                 <li key={link.id}>
@@ -249,7 +303,9 @@ export default async function EbikeModelPage({
                       position: "model-retailer-list",
                     }}
                   >
-                    {link.label ?? `View at ${link.retailerName}`}
+                    {offer?.linkId === link.id
+                      ? `Check price and availability at ${offer.retailerName}`
+                      : link.label ?? `View at ${link.retailerName}`}
                   </OutboundRetailerLink>
                 </li>
               ))}

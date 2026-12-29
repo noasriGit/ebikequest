@@ -10,7 +10,7 @@ export function JsonLd({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(document) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(document).replace(/</g, "\\u003c") }}
     />
   );
 }
